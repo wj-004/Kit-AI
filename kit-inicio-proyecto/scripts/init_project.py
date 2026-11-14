@@ -12,7 +12,7 @@ from datetime import date
 from pathlib import Path, PurePosixPath
 
 KIT = Path(__file__).resolve().parents[1]
-VERSION = '1.7.0'
+VERSION = '1.8.0'
 PROFILES = {
     'base': 'stack por consultar; no se adopta un framework automáticamente',
     'laravel': 'Laravel confirmado; versiones, UI, persistencia e integraciones se relevan en el proyecto',
@@ -97,7 +97,7 @@ def prepare(target: Path, name: str, profile: str, started: str | None = None,
         'manage-project-roadmap/scripts/roadmap_server.py', 'manage-project-roadmap/scripts/roadmap_edit.py',
         'manage-project-roadmap/scripts/roadmap_claim.py',
         'manage-project-roadmap/assets/roadmap-context.js', 'manage-project-roadmap/assets/roadmap-tree.html',
-        'manage-project-roadmap/assets/roadmap-tree.js', 'manage-project-roadmap/assets/roadmap-tree.css',
+        'manage-project-roadmap/assets/roadmap-tree.js', 'manage-project-roadmap/assets/roadmap-layout.js', 'manage-project-roadmap/assets/roadmap-tree.css',
     )
     for resource in required:
         if not (KIT / 'skills' / resource).is_file():

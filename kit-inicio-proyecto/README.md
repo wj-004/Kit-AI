@@ -111,8 +111,9 @@ Los scripts de esta carpeta usan el mismo código que se instala. Para probar to
 ```sh
 python3 -B -m unittest discover -s tests -v
 node --check skills/manage-project-roadmap/assets/roadmap-tree.js
+node --check skills/manage-project-roadmap/assets/roadmap-layout.js
 node --check skills/manage-project-roadmap/assets/roadmap-context.js
-node --test tests/roadmap-context.test.js
+node --test tests/roadmap-context.test.js tests/roadmap-layout.test.js
 ```
 
 La suite incluye pruebas HTTP en loopback. En un entorno que bloquee la apertura de puertos se necesita la capacidad de ejecutar servidores locales; no hay que cambiar las comprobaciones para obtener un resultado verde.
@@ -131,7 +132,7 @@ python3 -B scripts/package_kit.py --output /ruta/kit-inicio-proyecto.zip
 
 Se incluyen únicamente prompt, documentación, scripts, skills, plantillas y pruebas; no se agregan `.env`, cachés, proyectos temporales, capturas ni datos de una aplicación.
 
-La versión 1.7.0 agrega la reserva inmediata al tomar una tarea y su liberación al cerrar o interrumpir. La versión 1.6.0 incorporó el lanzador ver-plan.py y la edición revisada/contexto para Codex de la PR #3. Conserva el esquema 1, los catorce campos, las rutas por stack y los comandos anteriores, incluidos task y --summary. Reduce la entrada de ejecución y separa detalles de arquitectura y visor para consultarlos cuando hagan falta. Mantiene evidencia visual y microinteracciones; las instalaciones anteriores se concilian preservando datos y evidencia. El procedimiento y las mediciones disponibles están en [EVALUACION.md](EVALUACION.md), sin extrapolar un ensayo a todos los proyectos.
+La versión 1.8.0 agrega aislamiento de cadenas con doble clic, filtro de estado en la lista, árboles separados y agrupación por módulo con conexiones entre módulos al seleccionar una tarea o un grupo. La versión 1.7.0 agregó la reserva inmediata al tomar una tarea y su liberación al cerrar o interrumpir. La versión 1.6.0 incorporó el lanzador ver-plan.py y la edición revisada/contexto para Codex de la PR #3. Conserva el esquema 1, los catorce campos, las rutas por stack y los comandos anteriores, incluidos task y --summary. Reduce la entrada de ejecución y separa detalles de arquitectura y visor para consultarlos cuando hagan falta. Mantiene evidencia visual y microinteracciones; las instalaciones anteriores se concilian preservando datos y evidencia. El procedimiento y las mediciones disponibles están en [EVALUACION.md](EVALUACION.md), sin extrapolar un ensayo a todos los proyectos.
 
 ## Evidencia visual de las tareas
 

@@ -40,7 +40,7 @@ python3 -B .agents/skills/manage-project-roadmap/scripts/roadmap.py task INI-001
 python3 -B .agents/skills/manage-project-roadmap/scripts/roadmap.py report --status EN_CURSO --summary
 ```
 
-La consulta valida el plan completo antes de devolver una tarea con todos sus campos y resúmenes de dependencias. No escribe archivos. Los comandos anteriores siguen disponibles; --summary conserva errores y contadores sin volcar el listado. La versión 1.7.0 mantiene el esquema 1 y las rutas por stack, con una entrada breve y detalles bajo consulta. Domain conserva entidades, valores y agregados según identidad, invariantes y consistencia del modelo.
+La consulta valida el plan completo antes de devolver una tarea con todos sus campos y resúmenes de dependencias. No escribe archivos. Los comandos anteriores siguen disponibles; --summary conserva errores y contadores sin volcar el listado. La versión 1.8.0 mantiene el esquema 1 y las rutas por stack, con una entrada breve y detalles bajo consulta. Domain conserva entidades, valores y agregados según identidad, invariantes y consistencia del modelo.
 
 ## Skills incluidas
 
@@ -52,7 +52,7 @@ La consulta valida el plan completo antes de devolver una tarea con todos sus ca
 
 ## Visor del plan maestro
 
-El visor ofrece búsqueda, filtros, detalle de tareas, zoom, cadenas de dependencias y tema oscuro. Los requisitos y dependientes muestran el color de su estado. Puede exportarse como HTML o sincronizarse con los documentos mediante un servidor local. Desde un proyecto actualizado, ejecutá `python3 -B ver-plan.py`: abre el navegador y elige un puerto libre. Ctrl+C lo detiene; `--static` abre una copia sin servidor. La PR #3 agrega edición revisada y contexto de tareas para Codex.
+El visor ofrece búsqueda, filtros, detalle de tareas, zoom, cadenas de dependencias, árboles separados, agrupación por módulo y tema oscuro. En la vista por módulo se pueden mostrar las conexiones entre módulos al seleccionar una tarea o un grupo, mostrar todas u ocultarlas. El doble clic aísla o restaura la cadena de un nodo; el selector de la lista filtra tareas por estado sin modificar el gráfico. Los requisitos y dependientes muestran el color de su estado. Puede exportarse como HTML o sincronizarse con los documentos mediante un servidor local. Desde un proyecto actualizado, ejecutá `python3 -B ver-plan.py`: abre el navegador y elige un puerto libre. Ctrl+C lo detiene; `--static` abre una copia sin servidor. La PR #3 agrega edición revisada y contexto de tareas para Codex.
 
 ![Visor del plan maestro en un proyecto de demostración](docs/visor-plan-maestro.jpg)
 
@@ -63,8 +63,9 @@ Desde `kit-inicio-proyecto`:
 ```sh
 python3 -B -m unittest discover -s tests -v
 node --check skills/manage-project-roadmap/assets/roadmap-tree.js
+node --check skills/manage-project-roadmap/assets/roadmap-layout.js
 node --check skills/manage-project-roadmap/assets/roadmap-context.js
-node --test tests/roadmap-context.test.js
+node --test tests/roadmap-context.test.js tests/roadmap-layout.test.js
 ```
 
 Node se usa para comprobar la sintaxis y las pruebas JavaScript; no es una dependencia de ejecución del kit. Las pruebas HTTP requieren permitir servidores temporales en loopback.

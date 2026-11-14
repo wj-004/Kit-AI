@@ -112,7 +112,7 @@ def render(graph: dict) -> str:
     payload = json.dumps(graph, ensure_ascii=False).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
     replacements = {
         '/*__ROADMAP_CSS__*/': (ASSETS / 'roadmap-tree.css').read_text(encoding='utf-8'),
-        '/*__ROADMAP_JS__*/': (ASSETS / 'roadmap-context.js').read_text(encoding='utf-8') + '\n' + (ASSETS / 'roadmap-tree.js').read_text(encoding='utf-8'),
+        '/*__ROADMAP_JS__*/': (ASSETS / 'roadmap-context.js').read_text(encoding='utf-8') + '\n' + (ASSETS / 'roadmap-layout.js').read_text(encoding='utf-8') + '\n' + (ASSETS / 'roadmap-tree.js').read_text(encoding='utf-8'),
         '__ROADMAP_DATA__': payload,
         '__PROJECT_NAME__': html.escape(graph['projectName']),
         '__GENERATED_AT__': html.escape(graph['generatedAt']),

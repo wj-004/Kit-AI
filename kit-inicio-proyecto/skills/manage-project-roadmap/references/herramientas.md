@@ -24,7 +24,7 @@ La edición persistente es opcional: `serve --allow-edit --port 8788`. Requiere 
 
 La exportación HTML es autosuficiente. La sincronización escucha en 127.0.0.1, valida antes de publicar, conserva la última versión válida ante errores y, por defecto, no escribe Markdown. Solo sirve visor, JSON y especificaciones validadas; Ctrl+C detiene el servicio. Preservar escape de contenido y publicación atómica.
 
-El visor permite búsqueda, filtros, detalle, zoom y cadenas; las flechas van del prerrequisito al dependiente según IDs, sin inferir estados. Todos los campos se conservan. Su reporte no acredita entrega funcional ni aceptación o publicación.
+El visor permite búsqueda, filtros, detalle, zoom y cadenas; un doble clic en un nodo aísla o restaura su cadena, y Restablecer quita los filtros. El selector de estado de la lista no filtra el gráfico. La disposición Árboles separados apila grupos por raíz visible: las tareas compartidas se muestran una vez y conservan todas sus flechas. La vista Por módulo agrupa tareas en franjas y permite saltar a un grupo. Sus conexiones entre módulos son punteadas: se pueden mostrar para la tarea o módulo seleccionado, mostrar todas u ocultar; el pie informa cuántas quedan ocultas. Las conexiones internas siguen visibles. Las flechas van del prerrequisito al dependiente según IDs, sin inferir estados. Todos los campos se conservan. Su reporte no acredita entrega funcional ni aceptación o publicación.
 
 Al cambiar herramientas, ejecutar sus regresiones; si cambia la interfaz del visor, revisarla visualmente. Aplicar la estrategia de pruebas y diagnóstico del flujo. No debilitar validaciones para obtener verde ni usar una captura de demo como evidencia de un producto.
 
